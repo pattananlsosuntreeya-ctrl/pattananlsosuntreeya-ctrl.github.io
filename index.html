@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Gallery</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        body{
+            background:#f5f5f5;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        /* Navbar */
+        .navbar{
+            box-shadow:0 2px 8px rgba(0,0,0,.2);
+        }
+
+        /* Jumbotron */
+        .hero{
+            background:linear-gradient(135deg,#0d6efd,#212529);
+            color:white;
+            border-radius:20px;
+        }
+
+        /* รูปใหญ่ (เผื่อใช้งานอื่น) */
+        .banner-img{
+            width:100%;
+            max-width:900px;
+            height:450px;
+            object-fit:cover;
+            border-radius:15px;
+        }
+
+        /* Card */
+        .card{
+            border:none;
+            border-radius:15px;
+            overflow:hidden;
+            box-shadow:0 5px 15px rgba(0,0,0,.15);
+            transition:.3s;
+        }
+
+        .card:hover{
+            transform:translateY(-8px);
+            box-shadow:0 10px 20px rgba(0,0,0,.25);
+        }
+
+        .card-img-top{
+            height:250px;
+            object-fit:cover;
+        }
+
+        .card-title{
+            font-weight:bold;
+            text-align:center;
+        }
+
+        .card-text{
+            text-align:justify;
+            line-height:1.6;
+        }
+
+        .btn{
+            border-radius:30px;
+        }
+
+        footer{
+            margin-top:50px;
+        }
+    </style>
+
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="#">
+            <i class="bi bi-car-front-fill"></i>
+            Car Gallery
+        </a>
+        <button class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link active" href="#">
+                        <i class="bi bi-house-fill"></i>
+                        Home
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">
+                        <i class="bi bi-car-front"></i>
+                        Cars
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">
+                        <i class="bi bi-envelope-fill"></i>
+                        Contact
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero -->
+<div class="container mt-4">
+    <div class="hero p-5 text-center shadow">
+        <h1 class="display-4 fw-bold">
+            Super Car Gallery
+        </h1>
+        <p class="lead">
+            รวมรถสปอร์ตระดับโลก ทั้ง JDM, Supercar และ Hypercar
+        </p>
+        <a href="#" class="btn btn-warning btn-lg">
+            ดูรถทั้งหมด
+        </a>
+    </div>
+</div>
+
+<!-- Dropdown -->
+<div class="container mt-4">
+    <div class="dropdown">
+        <button class="btn btn-success dropdown-toggle"
+            type="button"
+            data-bs-toggle="dropdown">
+            เลือกประเภทรถ
+        </button>
+        <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">JDM</a></li>
+            <li><a class="dropdown-item" href="#">Supercar</a></li>
+            <li><a class="dropdown-item" href="#">Hypercar</a></li>
+        </ul>
+    </div>
+</div>
+
+<!-- Slideshow (นำโค้ดที่สองมาใส่แทนรูปเดี่ยว) -->
+<div class="container my-5 text-center">
+    <div id="catCarousel" class="carousel slide w-75 mx-auto" data-bs-ride="carousel">
+        
+        <!-- Indicators -->
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#catCarousel" data-bs-slide-to="0" class="active" aria-current="true"></button>
+            <button type="button" data-bs-target="#catCarousel" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#catCarousel" data-bs-slide-to="2"></button>
+        </div>
+
+        <!-- Slides -->
+        <div class="carousel-inner rounded shadow">
+            
+            <!-- Slide 1 -->
+            <div class="carousel-item active">
+                <img src="s15.jpg" class="d-block w-100 rounded" alt="Nissan Silvia S15" style="height: 450px; object-fit: cover;">
+                <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded">
+                    <h5>Nissan Silvia S15 </h5>
+                    <p>รถ JDM ย่อมาจาก Japanese Domestic Market หมายถึงรถยนต์และชิ้นส่วนที่ผลิตและขายในประเทศญี่ปุ่นเท่านั้น </p>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="carousel-item">
+                <img src="Ferrari_488_GTB.jpg" class="d-block w-100 rounded" alt="Ferrari 488" style="height: 450px; object-fit: cover;">
+                <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded">
+                    <h5>Ferrari 488</h5>
+                    <p>ซูเปอร์คาร์ (Supercar) คือรถสปอร์ตสมรรถนะสูงที่ออกแบบให้วิ่งได้ทั้งบนถนนทั่วไปและสนามแข่ง 
+                        มีอัตราเร่ง 0-100 กม./ชม. ต่ำกว่า 4 วินาที และความเร็วสูงสุดมากกว่า 300 กม./ชม</p>
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="carousel-item">
+                <img src="p1.jpg" class="d-block w-100 rounded" alt="McLaren P1" style="height: 450px; object-fit: cover;">
+                <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded">
+                    <h5>McLaren P1</h5>
+                    <p>ไฮเปอร์คาร์ (Hypercar) คือ รถยนต์สมรรถนะสูงระดับสูงสุดในปัจจุบัน ซึ่งยกระดับขึ้นไปอีกขั้นจากซูเปอร์คาร์ (Supercar) ทั่วไป
+                         ทั้งในด้านความเร็ว พละกำลัง เทคโนโลยี ล้ำสมัย และราคาที่สูงลิ่ว 
+                         โดยมักผลิตออกมาในจำนวนจำกัด (Limited Edition) เพื่อความเอ็กซ์คลูซีฟ</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Controls -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#catCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">ก่อนหน้า</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#catCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">ถัดไป</span>
+        </button>
+
+    </div>
+</div>
+
+<!-- Cards -->
+<div class="container">
+    <div class="row g-4">
+        <!-- Card 1 -->
+        <div class="col-md-4">
+            <div class="card h-100">
+                <img src="34.jpg" class="card-img-top" alt="Nissan GTR R34">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">
+                        Nissan Skyline GT-R R34
+                    </h5>
+                    <p class="card-text">
+                        รถสปอร์ตระดับตำนานของ Nissan
+                        เปิดตัวในปี 1999 ขึ้นชื่อเรื่องเครื่องยนต์ RB26DETT
+                        ขับเคลื่อนสี่ล้อ ATTESA E-TS
+                        เป็นหนึ่งในรถ JDM ที่ได้รับความนิยมมากที่สุด
+                        ราคาปัจจุบันอยู่ประมาณ 5–15 ล้านบาท
+                    </p>
+                    <a href="https://en.wikipedia.org/wiki/Nissan_Skyline_GT-R"
+                       target="_blank"
+                       class="btn btn-primary mt-auto w-100">
+                        ดูรายละเอียด
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="col-md-4">
+            <div class="card h-100">
+                <img src="Toyota Supra MK4.jpg" class="card-img-top" alt="Toyota Supra">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">
+                        Toyota Supra MK4
+                    </h5>
+                    <p class="card-text">
+                        ผลิตช่วงปี 1993–2002
+                        โดดเด่นด้วยเครื่องยนต์ 2JZ-GTE
+                        ที่สามารถโมดิฟายเพิ่มแรงม้าได้สูง
+                        เป็นรถในตำนานของวงการ JDM
+                        และมีชื่อเสียงจากภาพยนตร์ Fast & Furious
+                    </p>
+                    <a href="https://en.wikipedia.org/wiki/Toyota_Supra"
+                       target="_blank"
+                       class="btn btn-primary mt-auto w-100">
+                        ดูรายละเอียด
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="col-md-4">
+            <div class="card h-100">
+                <img src="rx7.jpg" class="card-img-top" alt="Mazda RX-7">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">
+                        Mazda RX-7 FD
+                    </h5>
+                    <p class="card-text">
+                        รถสปอร์ตเครื่องยนต์โรตารี่
+                        ขับเคลื่อนล้อหลัง
+                        โด่งดังจากภาพยนตร์ Tokyo Drift
+                        และชุดแต่ง Veilside
+                        ปัจจุบันเป็นรถสะสมที่ได้รับความนิยมทั่วโลก
+                    </p>
+                    <a href="https://en.wikipedia.org/wiki/Mazda_RX-7"
+                       target="_blank"
+                       class="btn btn-primary mt-auto w-100">
+                        ดูรายละเอียด
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Pagination -->
+<nav class="mt-5">
+    <ul class="pagination justify-content-center">
+        <li class="page-item disabled">
+            <a class="page-link" href="#">Previous</a>
+        </li>
+        <li class="page-item active">
+            <a class="page-link" href="#">1</a>
+        </li>
+        <li class="page-item">
+            <a class="page-link" href="#">2</a>
+        </li>
+        <li class="page-item">
+            <a class="page-link" href="#">3</a>
+        </li>
+        <li class="page-item">
+            <a class="page-link" href="#">Next</a>
+        </li>
+    </ul>
+</nav>
+
+<!-- Footer -->
+<footer class="bg-dark text-white text-center p-4">
+    <h5>Car Gallery</h5>
+    <p class="mb-0">
+        © 2026 เว็บไซต์แนะนำรถสปอร์ตระดับโลก
+    </p>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
